@@ -13,6 +13,19 @@
 			"confirmExporting": false,
 			"hasBrowser": false,
 			"companyId": 1
+		},
+		{
+			"id": "dwee5uqqtchmx0n0dn33nw33j57h8f",
+			"name": "LAB_FLUIG",
+			"host": "lab.fluig.com",
+			"ssl": true,
+			"port": 443,
+			"username": "academy.aluno",
+			"password": "eyJpdiI6ImM5MjA1ZGEwZmUyNGZlZjRiMzEzMWY3Njg3NjkyNDY1Iiwic2FsdCI6IjZkMTY2YjU0ZGUzMWY0ZWU5MWU5YTg4YjIzZjYyNDlhIiwidGV4dCI6IjFmODMwYjQ2NTlmM2VkZDU0NmM3Njk0NTQ0MjkwYmFlIn0=",
+			"userCode": "academy.aluno",
+			"confirmExporting": false,
+			"hasBrowser": false,
+			"companyId": 1
 		}
 	]
 }

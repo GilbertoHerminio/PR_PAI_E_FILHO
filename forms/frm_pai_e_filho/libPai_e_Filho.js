@@ -1,7 +1,14 @@
 $(document).ready(function() {
 
+    // Exemplo de uso (onde entra o dado e o que acontece na tela)
+    var usuarios = [
+        { matricula: "1001", nome: "Ana Paula", ativo: true },
+        { matricula: "1002", nome: "Bruno Silva", ativo: false },
+        { matricula: "1003", nome: "Carla Dias", ativo: true }
+    ];
+    preencherSelectUsuarios(usuarios);
 
-    
+  
 
     $("#tree").fancytree({
 
@@ -96,6 +103,89 @@ $(document).ready(function() {
 });
 
 
+// Cenário: percorrer usuários retornados de uma consulta e montar opções de um <select>
+function preencherSelectUsuarios(listaUsuarios) {
+    var $select = $("#cbo_responsavel");
+    $select.empty();
+    $select.append('<option value="">Selecione...</option>');
+
+    listaUsuarios.forEach(function(usuario) {
+        // Aqui não criamos array novo; apenas inserimos cada item no DOM
+        $select.append(
+            '<option value="' + usuario.matricula + '">' + usuario.nome + '</option>'
+        );
+    });
+}
+
+
+
+
+
+
+function fncSwitchResponder(campo) {
+
+    if (campo.checked) {
+
+        $("#respostaSwitch").text("SWITCH : Aceita os termos? SIM");
+
+    } else {
+
+        $("#respostaSwitch").text("SWITCH : Aceita os termos? NÃO");
+
+    }
+
+}
+
+
+function fncRadioResponder(resposta) {
+
+     $("#respostaRadio").text("RADIO : Aceita os termos? " + resposta);
+
+}
+
+function contarCaracteres(campo) {
+
+    var atual = campo.value.length;
+    var limite = campo.maxLength;
+
+    $("#contador").text(atual + " / " + limite + " caracteres");
+
+}
+
+
+function confirmarExclusao(botao) {
+
+    if (confirm("Deseja realmente excluir este registro?")) {
+
+        // Altera a cor do botão
+        $(botao).removeClass("btn-warning").addClass("btn-danger");
+
+        // Altera o texto
+        $(botao).text("Registro Excluído");
+
+    }
+
+}
+
+
+function alterarContrato(tipo) {
+
+    if (tipo == "PJ") {
+        $("#divCNPJ").show();
+        $("#divCPF").hide();
+        $("#cpf").val("");
+    } else if (tipo == "CLT") {
+        $("#divCPF").show();
+        $("#divCNPJ").hide();
+        $("#cnpj").val("");              
+    } else {
+        $("#divCPF").hide();
+        $("#divCNPJ").hide();
+        $("#cpf").val("");
+        $("#cnpj").val("");
+    }
+
+}
 
 function fncLeuContrato(elemento) {
 

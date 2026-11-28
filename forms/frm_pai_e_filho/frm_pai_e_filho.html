@@ -79,7 +79,6 @@
                 <div class="panel-heading">
 
                     <h3 class="panel-title">
-
                         <i class="flaticon flaticon-system-tools icon-xl" aria-hidden="true"></i>
                         Cadastro de Colaboradores
                     </h3>
@@ -647,7 +646,132 @@
 
                         </div>
 
+
+                        <div class="col-xs-12 col-sm-12 col-md-2 col-lg-2 form-group">
+                        
+                            <label>Tipo de Contratação</label>
+
+                            <select name="tipoContrato" id="tipoContrato" class="form-control"  onchange="alterarContrato(this.value);">
+                                <option value="">Selecione...</option>
+                                <option value="CLT">CLT</option>
+                                <option value="PJ">PJ</option>
+                            </select>        
+                            
+                            <div class="form-group" id="divCNPJ" style="display:none;">
+                                <label>CNPJ</label>
+                                <input type="text" name="cnpj" id="cnpj"
+                                    class="form-control" placeholder="00.000.000/0000-00">
+                            </div>
+
+                            <div class="form-group" id="divCPF" style="display:none;">
+                                <label>CPF</label>
+                                <input type="text" name="cpf" id="cpf"
+                                    class="form-control" placeholder="000.000.000-00">
+                            </div>
+                        
+                        </div>
+
+
                     </div>
+
+
+
+                    <div class="row">
+
+                        <div class="col-xs-12 col-sm-12 col-md-2 col-lg-2 form-group">
+
+                            <label>Justificativa</label>
+
+                              <textarea id="justificativa"
+                                        name="justificativa"
+                                        class="form-control"
+                                        maxlength="300"
+                                        oninput="contarCaracteres(this);">
+                            </textarea>
+
+                            <small id="contador">0 / 300 caracteres</small>
+
+                        </div>
+                            
+
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 form-group">
+
+                            <button type="button"
+                                    class="btn btn-warning"
+                                    onclick="confirmarExclusao(this);">
+                                Excluir Registro
+                            </button>
+
+                        </div>
+
+
+
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 form-group">
+
+                             <label id="respostaRadio" name="respostaRadio">RADIO : Aceita os termos?</label>
+
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" name="aceitaTermos" value="SIM" onclick="fncRadioResponder('SIM');">
+                                        SIM
+                                    </label>
+                                </div>
+
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" name="aceitaTermos" value="NAO" onclick="fncRadioResponder('NAO');">
+                                        NÃO
+                                    </label>
+                                </div>
+
+                        </div>
+
+
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 form-group">
+
+                             <div class="switch switch-success">
+
+                                <label id="respostaSwitch" name="respostaSwitch">
+                                    SWITCH : Aceita os termos?
+                                </label>
+
+                                <input type="checkbox"
+                                    name="cadastroAtivo"
+                                    id="cadastroAtivo"
+                                    class="switch-input"
+                                    value="SIM"
+                                    onchange="fncSwitchResponder(this);">
+
+                                <label class="switch-button" for="cadastroAtivo">
+                                    Cadastro Ativo
+                                </label>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    
+
+
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 form-group">
+                                <label for="cbo_responsavel">Responsável</label>
+
+                                <select id="cbo_responsavel" name="cbo_responsavel" class="form-control">
+                                    <option value="">Carregando...</option>
+                                </select>
+                        </div>
+                    </div>
+
+
+
+
+
+
 
                     <div class="form-group">
 
